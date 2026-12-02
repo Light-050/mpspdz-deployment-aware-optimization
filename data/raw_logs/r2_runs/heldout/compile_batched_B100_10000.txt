@@ -1,0 +1,11 @@
+Default bit length for compilation: 64
+Default security parameter for compilation: 40
+Compiling file Programs/Source/batched_B100_10000.mpc
+Not merging instructions in tape batched_B100_10000-0
+Writing to Programs/Schedules/batched_B100_10000.sch
+Writing to Programs/Bytecode/batched_B100_10000-0.bc
+Hash: 95f8ceeae1b5b49c2a9a9aaf429d8a1b43c3859d4c9fb54b9f9e4f35d0af3a86
+Program requires at most:
+       10000 integer triples
+         100 integer dot products
+           1 integer opens

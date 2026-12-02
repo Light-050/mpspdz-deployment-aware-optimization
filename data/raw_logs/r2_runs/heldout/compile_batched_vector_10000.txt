@@ -1,0 +1,11 @@
+Default bit length for compilation: 64
+Default security parameter for compilation: 40
+Compiling file Programs/Source/batched_vector_10000.mpc
+Not merging instructions in tape batched_vector_10000-0
+Writing to Programs/Schedules/batched_vector_10000.sch
+Writing to Programs/Bytecode/batched_vector_10000-0.bc
+Hash: a3ec089a5257dea947a27a83e1daf652b9daa4ffc4c9be9560c9484d1573e903
+Program requires at most:
+       10000 integer triples
+       10000 integer simple multiplications
+           1 integer opens
