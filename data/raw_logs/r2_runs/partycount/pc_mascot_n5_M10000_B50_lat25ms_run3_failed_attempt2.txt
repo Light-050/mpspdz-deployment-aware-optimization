@@ -1,0 +1,15 @@
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 0 batched_10000 -pn 16030 -h localhost -N 5
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 1 batched_10000 -pn 16030 -h localhost -N 5
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 2 batched_10000 -pn 16030 -h localhost -N 5
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 3 batched_10000 -pn 16030 -h localhost -N 5
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 4 batched_10000 -pn 16030 -h localhost -N 5
+Using statistical security parameter 40
+Timed out waiting for peer. See https://mp-spdz.readthedocs.io/en/latest/networking.html for details on networking.
+=== Party 1
+Using statistical security parameter 40
+=== Party 2
+Using statistical security parameter 40
+=== Party 3
+Using statistical security parameter 40
+=== Party 4
+Using statistical security parameter 40

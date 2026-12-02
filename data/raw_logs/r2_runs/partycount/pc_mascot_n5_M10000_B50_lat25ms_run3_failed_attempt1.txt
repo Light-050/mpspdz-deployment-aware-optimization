@@ -1,0 +1,23 @@
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 0 batched_10000 -pn 15275 -h localhost -N 5
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 1 batched_10000 -pn 15275 -h localhost -N 5
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 2 batched_10000 -pn 15275 -h localhost -N 5
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 3 batched_10000 -pn 15275 -h localhost -N 5
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 4 batched_10000 -pn 15275 -h localhost -N 5
+Using statistical security parameter 40
+Fatal communication error on DESKTOP-R3C58R7: Receiving error (Connection reset by peer) when sending 4 bytes
+This is probably because another party encountered a problem.
+=== Party 1
+Using statistical security parameter 40
+Fatal communication error on DESKTOP-R3C58R7: Receiving error (Connection reset by peer) when sending 4 bytes
+This is probably because another party encountered a problem.
+=== Party 2
+Using statistical security parameter 40
+Fatal communication error on DESKTOP-R3C58R7: Receiving error (Connection reset by peer) when sending 4 bytes
+This is probably because another party encountered a problem.
+=== Party 3
+Using statistical security parameter 40
+Timed out waiting for peer. See https://mp-spdz.readthedocs.io/en/latest/networking.html for details on networking.
+=== Party 4
+terminate called after throwing an instance of 'closed_connection'
+  what():  Connection closed down. This is most likely due to a problem on the other side. If there's no error message on the other side, it might be due to a lack of memory. See https://mp-spdz.readthedocs.io/en/latest/troubleshooting.html#crash-without-error-message-killed-or-bad-alloc for possible remedies.
+terminate called recursively

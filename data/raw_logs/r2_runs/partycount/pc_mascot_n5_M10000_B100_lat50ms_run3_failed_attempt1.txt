@@ -1,0 +1,19 @@
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 0 batched_B100_10000 -pn 19274 -h localhost -N 5
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 1 batched_B100_10000 -pn 19274 -h localhost -N 5
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 2 batched_B100_10000 -pn 19274 -h localhost -N 5
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 3 batched_B100_10000 -pn 19274 -h localhost -N 5
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 4 batched_B100_10000 -pn 19274 -h localhost -N 5
+Using statistical security parameter 40
+Fatal communication error on DESKTOP-R3C58R7: Receiving error (Connection reset by peer) when sending 4 bytes
+This is probably because another party encountered a problem.
+=== Party 1
+Using statistical security parameter 40
+Fatal communication error on DESKTOP-R3C58R7: Receiving error (Connection reset by peer) when sending 4 bytes
+This is probably because another party encountered a problem.
+=== Party 2
+Using statistical security parameter 40
+Timed out waiting for peer. See https://mp-spdz.readthedocs.io/en/latest/networking.html for details on networking.
+=== Party 3
+Using statistical security parameter 40
+=== Party 4
+Using statistical security parameter 40

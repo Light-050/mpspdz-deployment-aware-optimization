@@ -1,0 +1,11 @@
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 0 batched_10000 -pn 16560 -h localhost -N 5
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 1 batched_10000 -pn 16560 -h localhost -N 5
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 2 batched_10000 -pn 16560 -h localhost -N 5
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 3 batched_10000 -pn 16560 -h localhost -N 5
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 4 batched_10000 -pn 16560 -h localhost -N 5
+Using statistical security parameter 40
+done: 4975540425
+The following benchmarks are including preprocessing (offline phase).
+Time = 19.8838 seconds 
+Data sent = 780.598 MB in ~2275 rounds (party 0 only; use '-v' for more details)
+Global data sent = 3897.23 MB (all parties)

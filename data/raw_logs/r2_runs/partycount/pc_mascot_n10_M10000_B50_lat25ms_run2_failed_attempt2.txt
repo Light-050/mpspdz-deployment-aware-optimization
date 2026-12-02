@@ -1,0 +1,33 @@
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 0 batched_10000 -pn 10120 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 1 batched_10000 -pn 10120 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 2 batched_10000 -pn 10120 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 3 batched_10000 -pn 10120 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 4 batched_10000 -pn 10120 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 5 batched_10000 -pn 10120 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 6 batched_10000 -pn 10120 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 7 batched_10000 -pn 10120 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 8 batched_10000 -pn 10120 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 9 batched_10000 -pn 10120 -h localhost -N 10
+Using statistical security parameter 40
+Timed out waiting for peer. See https://mp-spdz.readthedocs.io/en/latest/networking.html for details on networking.
+=== Party 1
+Using statistical security parameter 40
+Timed out waiting for peer. See https://mp-spdz.readthedocs.io/en/latest/networking.html for details on networking.
+=== Party 2
+Using statistical security parameter 40
+Timed out waiting for peer. See https://mp-spdz.readthedocs.io/en/latest/networking.html for details on networking.
+=== Party 3
+Using statistical security parameter 40
+Timed out waiting for peer. See https://mp-spdz.readthedocs.io/en/latest/networking.html for details on networking.
+=== Party 4
+Using statistical security parameter 40
+=== Party 5
+Using statistical security parameter 40
+=== Party 6
+Using statistical security parameter 40
+=== Party 7
+Using statistical security parameter 40
+=== Party 8
+Using statistical security parameter 40
+=== Party 9
+Using statistical security parameter 40

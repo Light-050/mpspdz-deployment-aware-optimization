@@ -1,0 +1,4 @@
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 0 batched_B100_10000 -pn 11192 -h localhost -N 3
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 1 batched_B100_10000 -pn 11192 -h localhost -N 3
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 2 batched_B100_10000 -pn 11192 -h localhost -N 3
+Using statistical security parameter 40

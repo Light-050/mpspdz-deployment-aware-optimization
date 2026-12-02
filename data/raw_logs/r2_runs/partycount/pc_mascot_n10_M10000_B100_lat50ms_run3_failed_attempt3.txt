@@ -1,0 +1,34 @@
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 0 batched_B100_10000 -pn 16783 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 1 batched_B100_10000 -pn 16783 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 2 batched_B100_10000 -pn 16783 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 3 batched_B100_10000 -pn 16783 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 4 batched_B100_10000 -pn 16783 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 5 batched_B100_10000 -pn 16783 -h localhost -N 10
+Using statistical security parameter 40
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 6 batched_B100_10000 -pn 16783 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 7 batched_B100_10000 -pn 16783 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 8 batched_B100_10000 -pn 16783 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 9 batched_B100_10000 -pn 16783 -h localhost -N 10
+Timed out waiting for peer. See https://mp-spdz.readthedocs.io/en/latest/networking.html for details on networking.
+=== Party 1
+Using statistical security parameter 40
+Timed out waiting for peer. See https://mp-spdz.readthedocs.io/en/latest/networking.html for details on networking.
+=== Party 2
+Using statistical security parameter 40
+=== Party 3
+Using statistical security parameter 40
+=== Party 4
+Using statistical security parameter 40
+Timed out waiting for peer. See https://mp-spdz.readthedocs.io/en/latest/networking.html for details on networking.
+=== Party 5
+Using statistical security parameter 40
+Timed out waiting for peer. See https://mp-spdz.readthedocs.io/en/latest/networking.html for details on networking.
+=== Party 6
+Using statistical security parameter 40
+Timed out waiting for peer. See https://mp-spdz.readthedocs.io/en/latest/networking.html for details on networking.
+=== Party 7
+Using statistical security parameter 40
+=== Party 8
+Using statistical security parameter 40
+=== Party 9
+Using statistical security parameter 40
