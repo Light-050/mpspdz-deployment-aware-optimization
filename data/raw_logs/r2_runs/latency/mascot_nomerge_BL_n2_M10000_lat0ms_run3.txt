@@ -1,0 +1,8 @@
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 0 baseline_10000 -pn 19362 -h localhost -N 2
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 1 baseline_10000 -pn 19362 -h localhost -N 2
+Using statistical security parameter 40
+done: 100000000
+The following benchmarks are including preprocessing (offline phase).
+Time = 4.3624 seconds 
+Data sent = 195.15 MB in ~20219 rounds (party 0 only; use '-v' for more details)
+Global data sent = 390.299 MB (all parties)

@@ -1,0 +1,11 @@
+Default bit length for compilation: 64
+Default security parameter for compilation: 40
+Compiling file Programs/Source/baseline_10000.mpc
+Not merging instructions in tape baseline_10000-0
+Writing to Programs/Schedules/baseline_10000.sch
+Writing to Programs/Bytecode/baseline_10000-0.bc
+Hash: 6fc73a7c0c28ac63e989da2cfce85de301e06c00cb89142fb6992ded2b3ab98d
+Program requires at most:
+       10000 integer triples
+       10000 integer simple multiplications
+           1 integer opens
