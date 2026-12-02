@@ -1,0 +1,38 @@
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 0 batched_B100_10000 -pn 15052 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 1 batched_B100_10000 -pn 15052 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 2 batched_B100_10000 -pn 15052 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 3 batched_B100_10000 -pn 15052 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 4 batched_B100_10000 -pn 15052 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 5 batched_B100_10000 -pn 15052 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 6 batched_B100_10000 -pn 15052 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 7 batched_B100_10000 -pn 15052 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 8 batched_B100_10000 -pn 15052 -h localhost -N 10
+Running /home/agni/MP-SPDZ/Scripts/../mascot-party.x 9 batched_B100_10000 -pn 15052 -h localhost -N 10
+Using statistical security parameter 40
+Fatal communication error on DESKTOP-R3C58R7: Non-blocking receiving error (Connection reset by peer)
+This is probably because another party encountered a problem.
+=== Party 1
+Using statistical security parameter 40
+Timed out waiting for peer. See https://mp-spdz.readthedocs.io/en/latest/networking.html for details on networking.
+=== Party 2
+Using statistical security parameter 40
+Timed out waiting for peer. See https://mp-spdz.readthedocs.io/en/latest/networking.html for details on networking.
+=== Party 3
+Using statistical security parameter 40
+Timed out waiting for peer. See https://mp-spdz.readthedocs.io/en/latest/networking.html for details on networking.
+=== Party 4
+Using statistical security parameter 40
+Timed out waiting for peer. See https://mp-spdz.readthedocs.io/en/latest/networking.html for details on networking.
+=== Party 5
+Using statistical security parameter 40
+=== Party 6
+Using statistical security parameter 40
+=== Party 7
+Using statistical security parameter 40
+cannot connect from DESKTOP-R3C58R7 to 127.0.0.1:15056 after 1148 attempts in 60 seconds because Connection refused. https://mp-spdz.readthedocs.io/en/latest/troubleshooting.html#connection-failures has more information on port requirements.
+=== Party 8
+Using statistical security parameter 40
+cannot connect from DESKTOP-R3C58R7 to 127.0.0.1:15055 after 1145 attempts in 60 seconds because Connection refused. https://mp-spdz.readthedocs.io/en/latest/troubleshooting.html#connection-failures has more information on port requirements.
+=== Party 9
+Using statistical security parameter 40
+cannot connect from DESKTOP-R3C58R7 to 127.0.0.1:15054 after 1142 attempts in 60 seconds because Connection refused. https://mp-spdz.readthedocs.io/en/latest/troubleshooting.html#connection-failures has more information on port requirements.
