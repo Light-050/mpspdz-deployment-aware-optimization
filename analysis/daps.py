@@ -32,6 +32,7 @@ EMPIRICAL GROUNDING (April 2026 experiments, MP-SPDZ, WSL2 Ubuntu 24.04):
   - MASCOT: 12 configurations, 72 files, n=2,3,5,10 x M=100,1,000,10,000
   - LowGear: 5 configurations, 30 files, n=2,3,5 x M=1,000,10,000
   - Latency: 4 levels (0/10/50/100ms), n=2, M=10,000, -n flag
+    (three runs per level: April 2026 and November 2026)
   - LowGear n=10: attempted, OOM at binomial key generation (empirically
     confirmed, 11 GB WSL2 allocation exhausted at binomial secret key gen)
 
@@ -55,6 +56,19 @@ VERSION 1.1.0 (November 2026) — ROUND MODEL CORRECTION:
   online rounds and compute time of MASCOT at the same (n, M, B).
   lowgear_sensitivity() reports the alternative that counts LowGear's measured
   totals, including its HE preprocessing and offline rounds.
+
+VERSION 1.2.0 — LATENCY TERM CORRECTION:
+  MP-SPDZ counts each exchange with each of the n - 1 other parties as a separate
+  round, but these exchanges take place concurrently. An out-of-sample test at
+  n = 3 and n = 5 (data/s3_out_of_sample_validation.csv; validate_latency_model.py)
+  showed that the latency cost is that of R / (n - 1) sequential steps:
+        T = T_compute + (R / (n - 1)) * latency_ms / 1000
+  The correction changes nothing at n = 2. estimate_time() and
+  lowgear_sensitivity() now use it. DAPS is predicted to outperform Fixed-Batched
+  in four of five scenarios (Healthcare 1.17x, Government 1.32x, ML Inference
+  1.28x, IoT 1.56x) and to match it in Finance; the LowGear sensitivity values
+  become 112.0 s and 123.6 s. The model is validated for n <= 5. The latency
+  speedups below are the three-run means of Table 7.
 
 USAGE:
   python daps.py                    # runs all five deployment scenarios
@@ -105,13 +119,13 @@ LOWGEAR_EMPIRICAL_SPEEDUP = {
     (5,  10000):  1.24,
 }
 
-# Latency speedups (MASCOT, n=2, M=10,000, B=50, -n flag)
+# Latency speedups (MASCOT, n=2, M=10,000, B=50, -n flag), three-run means
 # Source: Table 7 of manuscript
 LATENCY_EMPIRICAL_SPEEDUP = {
-    0:   1.67,
-    10:  20.07,
-    50:  28.02,
-    100: 29.38,
+    0:   1.57,
+    10:  20.43,
+    50:  28.05,
+    100: 29.07,
 }
 
 # Empirical round counts: ('backend', n, M) -> (BL_rounds, BA_rounds_at_B50)
@@ -305,7 +319,9 @@ def estimate_ba_rounds(backend: str, n: int, M: int, B: int) -> int:
 def estimate_time(backend: str, n: int, M: int,
                   mode: str, B: int, latency_ms: float) -> float:
     """
-    Estimate total execution time: t_compute + rounds * latency_per_round.
+    Estimate total execution time (Equation 1):
+        t_compute + (rounds / (n - 1)) * latency_per_round,
+    where rounds / (n - 1) is the number of sequential communication steps.
     Uses exact empirical t_compute values where available; scales otherwise.
     Every strategy is costed on the same compute basis: the MASCOT measurement
     at (n, M) where one exists, otherwise the MASCOT n=2 value scaled by M and n.
@@ -328,7 +344,10 @@ def estimate_time(backend: str, n: int, M: int,
         base_time = EMPIRICAL_TIMES.get(base_key, 5.322 if mode == 'BL' else 3.086)
         t_compute = base_time * (M / 10000) * ((n / 2) ** 0.6)
 
-    return round(t_compute + (rounds * latency_ms) / 1000.0, 2)
+    # Sequential communication steps: MP-SPDZ counts each exchange with each of the
+    # n - 1 other parties as a round, but these exchanges overlap in time.
+    steps = rounds / max(1, n - 1)
+    return round(t_compute + (steps * latency_ms) / 1000.0, 2)
 
 
 # ==============================================================
@@ -402,15 +421,15 @@ def run_daps(scenario: DeploymentScenario) -> DAPSResult:
     if lat >= 50:
         B_ideal = 200
         b_reason = (f"High-latency WAN ({lat} ms): maximise round reduction. "
-                    f"Empirical basis: 28.02x at 50 ms, 29.38x at 100 ms (Table 7).")
+                    f"Empirical basis: 28.05x at 50 ms, 29.07x at 100 ms (Table 7).")
     elif lat >= 10:
         B_ideal = 100
         b_reason = (f"Medium-latency WAN ({lat} ms): strong round reduction. "
-                    f"Empirical basis: 20.07x speedup at 10 ms (Table 7).")
+                    f"Empirical basis: 20.43x speedup at 10 ms (Table 7).")
     elif lat >= 1:
         B_ideal = 50
         b_reason = (f"Low-latency ({lat} ms): B=50 LAN default. "
-                    f"Empirical basis: 1.67x speedup at 0 ms (Table 7). "
+                    f"Empirical basis: 1.57x speedup at 0 ms (Table 7). "
                     f"Achieves 74.2% BW reduction at H=400, log_p=128.")
     else:
         B_ideal = 50
@@ -452,19 +471,19 @@ def run_daps(scenario: DeploymentScenario) -> DAPSResult:
 
     # Speedup interpolated from Table 7 empirical values
     if lat <= 0:
-        pred_speedup = 1.67
+        pred_speedup = 1.57
     elif lat <= 10:
-        pred_speedup = 1.67 + (lat / 10.0) * (20.07 - 1.67)
+        pred_speedup = 1.57 + (lat / 10.0) * (20.43 - 1.57)
     elif lat <= 50:
-        pred_speedup = 20.07 + ((lat - 10) / 40.0) * (28.02 - 20.07)
+        pred_speedup = 20.43 + ((lat - 10) / 40.0) * (28.05 - 20.43)
     elif lat <= 100:
-        pred_speedup = 28.02 + ((lat - 50) / 50.0) * (29.38 - 28.02)
+        pred_speedup = 28.05 + ((lat - 50) / 50.0) * (29.07 - 28.05)
     else:
-        pred_speedup = min(29.38 + (lat - 100) * 0.01, theoretical_round_red)
+        pred_speedup = min(29.07 + (lat - 100) * 0.01, theoretical_round_red)
 
     b_scale = math.log(B + 1) / math.log(51)  # log scale: B=50 -> 1.0
     pred_speedup_WAN = min(pred_speedup * b_scale, theoretical_round_red)
-    pred_speedup_LAN = min(1.67 * b_scale, theoretical_round_red)
+    pred_speedup_LAN = min(1.57 * b_scale, theoretical_round_red)
 
     rationale.append(
         f"Stage 4 — BW reduction: {bw_reduction:.1f}%. "
@@ -786,7 +805,7 @@ def lowgear_sensitivity() -> str:
         if res.backend != 'LowGear':
             continue
         rounds = 2 * (sc.n - 1) * math.ceil(sc.M / res.B) + c_lg[sc.M]
-        dp = round(t_lg[sc.M] + rounds * sc.latency_ms / 1000.0, 1)
+        dp = round(t_lg[sc.M] + rounds / (sc.n - 1) * sc.latency_ms / 1000.0, 1)
         fb = fixed_batched_performance(sc)['predicted_time_s']
         lines.append(f"  {sc.name:<14} DAPS {dp:8.1f} s ({rounds:,} rounds)   "
                      f"Fixed-Batched {fb:8.1f} s   ratio {fb/dp:5.2f}x")

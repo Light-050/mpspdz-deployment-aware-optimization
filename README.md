@@ -21,19 +21,28 @@ analysis/
   deployment_decision.py   EPPC deployment scenarios (Table 8)
   crossover_analysis.py    Sensitivity and crossover analysis (data for Figs 8-11)
   run_analysis.py          Runs all analyses (and, optionally, all figure scripts)
+  validate_latency_model.py  Out-of-sample test of the round-latency model (S3 Table)
 figures/
   make_figs.py             Figs 4-11 (EPS and 300 dpi TIFF)
   diagrams.py              Figs 1-3 (vector diagrams; EPS and 300 dpi TIFF)
 data/
   table4_compiler_merging.csv   Default versus no-merge (-n) compilation
   runs_mascot_lowgear.csv       Every individual MASCOT and LowGear run (102 runs: time, data sent, rounds)
-  runs_latency.csv              The 8 emulated-latency runs
+  runs_latency.csv              The 24 emulated-latency runs (4 levels x 2 modes x 3 runs)
   table5_mascot_results.csv     MASCOT summary: mean, sample sd and 95% CI over 3 runs (Table 5)
   table6_lowgear_results.csv    LowGear summary: mean, sample sd and 95% CI over 3 runs (Table 6)
-  table7_latency_results.csv    Emulated latency 0/10/50/100 ms, MASCOT, n = 2, M = 10,000
+  table7_latency_results.csv    Emulated latency 0/10/50/100 ms, MASCOT, n = 2, M = 10,000: mean, sample sd
+                                and 95% CI over 3 runs, and the speedup of the means (Table 7)
   table10_hardware.csv          Observed memory requirements
-  verification_rounds.csv       Rounds and data volume of the v1.1.0 verification runs (deterministic)
-  raw_logs/                     Raw MP-SPDZ outputs (time, data sent, rounds) of all 110 measurements
+  verification_rounds.csv       Rounds and data volume of the v1.1.0 verification runs (deterministic; S2 Table)
+  runs_validation.csv           Every v1.2.0 validation run: out-of-sample latency runs, party-count runs at
+                                n = 3, 5, 10, the larger-queue repeat, and the Algorithm 3 comparison
+                                (completed or not, with the number of failed attempts)
+  s3_out_of_sample_validation.csv  S3 Table, written by analysis/validate_latency_model.py
+  raw_logs/                     Raw MP-SPDZ outputs (time, data sent, rounds) of all 126 measurements of the
+                                article's main design; raw_logs/r2_runs/ holds the complete output files of the
+                                v1.2.0 runs, including failed attempts, netem settings and compiler output
+experiments/                    Shell scripts used for the v1.2.0 runs (see "Reproducing the MP-SPDZ experiments")
 ```
 
 ## Requirements
@@ -48,7 +57,8 @@ pip install -r requirements.txt
 
 ```
 cd analysis
-python daps.py                  # Tables 11-13 and the LowGear sensitivity (210.4 s / 229.7 s)
+python daps.py                  # Tables 11-13 and the LowGear sensitivity (112.0 s / 123.6 s)
+python validate_latency_model.py  # S3 Table: out-of-sample test of Equation 1
 python deployment_decision.py  # Table 8
 python crossover_analysis.py   # data behind Figs 8-11
 python run_analysis.py         # everything above, plus all figures (use --no-figures to skip them)
@@ -60,6 +70,38 @@ python diagrams.py             # Figs 1-3  -> figures/output/
 
 All DAPS comparison values are model-based predictions from the round-latency model (Equation 1 of the
 article), combining measured round counts with measured or scaled compute times; see the note to Table 12.
+
+### Changes in v1.2.0
+
+**Latency term of the round-latency model.** MP-SPDZ counts each exchange with each of the n - 1 other parties
+as a separate round, but these exchanges take place concurrently. An out-of-sample test on nine configurations
+not used for calibration (n = 2, 3 and 5; B = 50, 100 and 200; 25-75 ms; `analysis/validate_latency_model.py`,
+`data/s3_out_of_sample_validation.csv`) showed that the latency cost is that of R / (n - 1) sequential steps:
+
+    T = T_compute + (R / (n - 1)) * latency_ms / 1000
+
+With this form the predictions are within -1.5% to +23.6% of the measured times (median +11%); with R in place
+of R / (n - 1), the predictions at n = 3 and 5 are 27.5-57.0% too high. The round law predicted every measured
+round count exactly. The correction changes nothing at n = 2. The model is validated for n <= 5: at n = 10, 17 of
+the 18 runs under emulated latency failed during connection setup, also with a 100 times larger netem queue.
+
+`daps.py` uses the corrected term in `estimate_time()` and `lowgear_sensitivity()`. DAPS is predicted to
+outperform Fixed-Batched in four of five scenarios (Healthcare 1.17x, Government 1.32x, ML Inference 1.28x,
+IoT 1.56x) and to match it in Finance. Counting LowGear's measured totals, the Healthcare and ML Inference
+predictions become 112.0 s and 123.6 s.
+
+**Repeated latency runs.** Each latency level now has three runs (run 1 April 2026, runs 2-3 November 2026);
+`data/table7_latency_results.csv` gives means, sample standard deviations and 95% confidence intervals, and
+`figures/make_figs.py` draws Fig 5 from the means with standard-deviation error bars. The speedups of the means
+are 1.57x, 20.43x, 28.05x and 29.07x at 0, 10, 50 and 100 ms (29.38x was the April run at 100 ms).
+
+**Algorithm 3 with separate product shares.** On the experimental machine `batched_vector_10000` uses 619 rounds
+and 195.15 MB, the same as the dot-product program (`runs_validation.csv`, experiment `algorithm3_comparison`).
+`verification_rounds.csv` in v1.1.0 listed 621 rounds, from a compilation in a different environment; the row
+now gives 619.
+
+**Figures.** `diagrams.py`: Fig 2 shows the simulator argument for Claim 1; Fig 3 shows the three-run latency
+speedups and flags the LowGear n = 7 memory requirement as an estimate.
 
 ### Changes in v1.1.0
 
@@ -106,10 +148,18 @@ Environment used: MP-SPDZ commit `71631ce9`; Ubuntu 24.04 under WSL 2 on Windows
    sudo tc qdisc del dev lo root netem               # always remove afterwards
    ```
 
+5. Validation runs of v1.2.0: the scripts in `experiments/`. They expect MP-SPDZ in `~/MP-SPDZ` and the scripts in
+   `~/r2_scripts/`, and the programs (including `mp_spdz_programs/verification/`) in `Programs/Source/`. `common.sh` runs each measurement with a time limit
+   and up to three attempts and keeps the output of failed attempts. `run_latency_reruns.sh` repeats the
+   latency runs, `run_heldout_validation.sh` runs the out-of-sample configurations and the Algorithm 3
+   comparison, `run_partycount_latency.sh` the party-count runs, and `run_partycount_biglimit.sh` repeats
+   selected runs with a netem queue limit of 100000. The scripts set and remove netem themselves and need sudo.
+
 ## Data
 
-`data/raw_logs/` holds the MP-SPDZ output (time, data sent, rounds) of all 110 measurements, and
-`runs_*.csv` tabulate every individual run. The summary files are computed from these runs and reproduce Tables 4-7
+`data/raw_logs/` holds the MP-SPDZ output (time, data sent, rounds) of all 126 measurements of the main design
+(72 MASCOT, 30 LowGear, 24 latency), and `runs_*.csv` tabulate every individual run. `data/raw_logs/r2_runs/`
+holds the complete output files of the v1.2.0 validation runs. The summary files are computed from these runs and reproduce Tables 4-7
 and 10 of the article.
 
 ## Licence

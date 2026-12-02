@@ -192,7 +192,7 @@ def fig2():
     text(ax, 73.2, 68.4, 'If standard SPDZ ' + PS + ' is secure against malicious adversaries corrupting\n'
          'up to $n - 1$ parties in the UC framework, then the batched variant ' + PSB + '\n'
          r'(with identical offline preprocessing and batch size $B \geq 1$) preserves this' + '\n'
-         'security guarantee. (Reduction to ' + PS + '; contradiction if broken.)', size=7.0, color='white')
+         'security guarantee. (Simulator adapted from that of ' + PS + '.)', size=7.0, color='white')
     args = [('Argument 1', 'MAC verification\nis batch-independent', '#e8710a', '#fff6ee',
              ['MACs are verified at\noutput reconstruction,\nnot per multiplication.',
               r'The same $\varepsilon_k$, $\delta_k$ values' + '\ngive the same MAC\nrelations.',
@@ -218,10 +218,10 @@ def fig2():
         line(ax, [x + aw/2, x + aw/2, 73.2], [36.4, 34.6, 34.6], color='#333333', lw=0.9)
     arrow(ax, 73.2, 34.6, 73.2, 33.2, color='#333333', lw=0.9, ms=8)
     box(ax, 49.6, 24.4, 47.2, 9.0, fc='#f6effa', ec=PURP, lw=0.9)
-    text(ax, 73.2, 31.8, 'Reduction argument', size=7.8, weight='bold', color=PURP)
-    text(ax, 73.2, 27.6, 'Any attack on ' + PB + ' can be transformed into an attack on ' + PS + '\n'
-         'by decomposing batched messages into individual messages, preserving all\n'
-         'values and MAC relations. This contradicts the assumed security of ' + PS + '.', size=6.9, color=PURP)
+    text(ax, 73.2, 31.8, 'Simulator construction', size=7.8, weight='bold', color=PURP)
+    text(ax, 73.2, 27.6, 'The simulator of ' + PS + ' runs unchanged and delivers the simulated\n'
+         'honest shares of each batch in one message. These shares are uniform\n'
+         'and independent, and all MACs are checked jointly at output.', size=6.9, color=PURP)
     arrow(ax, 73.2, 24.4, 73.2, 23.4, color=NAVY, lw=1.0, ms=6)
     box(ax, 49.6, 16.8, 47.2, 6.6, fc='#eef7e9', ec=GREEN, lw=1.0)
     text(ax, 73.2, 21.7, 'No additional attack surface', size=7.8, weight='bold', color='#2f6b17')
@@ -239,9 +239,9 @@ def fig2():
          size=7.0, color='#1f2f5a')
     box(ax, 47.0, 0.6, 37.6, 13.8, fc='#fafafa', ec='#9a9a9a', lw=0.7)
     text(ax, 48.2, 12.4, 'Scope and notes', size=7.8, weight='bold', ha='left')
-    text(ax, 48.2, 6.2, '• Theorem 1 is a complete formal proof (semi-honest setting).\n'
-         '• Claim 1 is a security-preservation argument, conditional on\n   the UC security of standard SPDZ.\n'
-         '• A complete UC proof with an explicit simulator construction\n   is left for future work.', size=6.9, ha='left')
+    text(ax, 48.2, 6.2, '• Theorem 1: direct simulation proof (semi-honest setting).\n'
+         '• Claim 1: simulator adapted from standard SPDZ;\n   conditional on its UC security; protocol layer only.\n'
+         '• A standalone UC proof with composability analysis\n   is left for future work.', size=6.9, ha='left')
     box(ax, 85.8, 0.6, 13.6, 13.8, fc='white', ec='#555555', lw=0.7)
     text(ax, 92.6, 12.4, 'Legend', size=7.8, weight='bold')
     for k, (col, lab) in enumerate([(RED, 'Header ($H$)'), (BLUE, r'Values $\varepsilon_k$'), (GREEN, r'Values $\delta_k$')]):
@@ -296,11 +296,12 @@ def fig3():
     act(AX, 34.2, AW, 7.4, 'backend ← LowGear\nwarn: LowGear $n$ = 5:\n~75 min key generation;\ncache keys', F_ACT, GRN, 6.4)
     arrow(ax, cx, 34.3, cx, 32.4, ms=6); no(cx + 1.5, 33.3)
     act(1.4, 28.6, 12.6, 3.8, 'backend ← MASCOT\n(safe default)', F_IO, NAVY, 6.4)
-    box(ax, 1.4, 20.4, 27.0, 7.6, fc='white', ec='#555555', lw=0.6)
-    text(ax, 2.0, 24.2, 'Observed in the evaluated environment (11 GB):\n'
+    box(ax, 1.2, 20.4, 27.4, 7.6, fc='white', ec='#555555', lw=0.6)
+    text(ax, 1.8, 24.2, 'Observed in the evaluated environment (11 GB):\n'
          r'• LowGear $n$ = 10: OOM at binomial key generation' + '\n'
          r'• LowGear $n$ = 5: ≥ 11 GB RAM; ~75 min key gen.' + '\n'
-         r'• MASCOT $n$ = 10: runs within 8 GB RAM', size=6.1, ha='left')
+         r'• MASCOT $n$ = 10: runs within 8 GB RAM' + '\n'
+         r'• LowGear $n$ = 7: ≈ 23 GB estimated (not measured)', size=6.1, ha='left')
 
     # ---- stage 2 ----
     cx = 36.4
@@ -316,7 +317,7 @@ def fig3():
     line(ax, [cx, cx], [44.2, 41.4]); arrow(ax, cx, 41.4, 41.0, 40.0, ms=6)
     act(32.0, 34.6, 21.0, 5.4, r'$B \leftarrow \min(B, M)$' + '\n(batch size ≤ computation size)', F_ACT, GRN, 6.8)
     box(ax, 31.0, 20.6, 22.4, 11.4, fc='white', ec='#555555', lw=0.6)
-    text(ax, 42.2, 26.3, 'Observed ($n$ = 2, $M$ = 10,000):\n0 ms → 1.67×\n10 ms → 20.07×\n50 ms → 28.02×\n100 ms → 29.38×',
+    text(ax, 42.2, 26.3, 'Observed ($n$ = 2, $M$ = 10,000;\nthree-run means):\n0 ms → 1.57×\n10 ms → 20.43×\n50 ms → 28.05×\n100 ms → 29.07×',
          size=6.8)
 
     # ---- stage 3 ----

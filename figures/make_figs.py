@@ -64,16 +64,19 @@ save(fig, 4)
 
 # ---------------- Fig 5: latency (Table 7) ----------------
 lat = [0, 10, 50, 100]
-BL = [5.831, 210.109, 1022.920, 2037.350]; BA = [3.491, 10.469, 36.509, 69.351]
+# three-run means and sample SDs (run 1: April 2026; runs 2-3: November 2026), data/table7_latency_results.csv
+BL = [4.761, 214.204, 1024.570, 2039.747]; BL_SD = [0.936, 3.547, 1.724, 2.078]
+BA = [3.027, 10.485, 36.527, 70.167];      BA_SD = [0.404, 0.336, 0.054, 0.738]
 spd = [b/a for b, a in zip(BL, BA)]
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(W2, 3.0))
-a1.plot(lat, BL, 'o-', color='#d62728', label='Baseline (BL), ~20,219 rounds')
-a1.plot(lat, BA, 's-', color='#1f77b4', label='Batched (BA), ~619 rounds')
+a1.errorbar(lat, BL, yerr=BL_SD, fmt='o-', color='#d62728', capsize=2.5, label='Baseline (BL), ~20,219 rounds')
+a1.errorbar(lat, BA, yerr=BA_SD, fmt='s-', color='#1f77b4', capsize=2.5, label='Batched (BA), ~619 rounds')
 a1.set_yscale('log'); a1.set_xlabel('Emulated network latency (ms)'); a1.set_ylabel('Total execution time (s, log scale)')
 for x, y, s in zip(lat, BA, spd):
-    a1.annotate(f'{s:.2f}×', (x, y), textcoords='offset points', xytext=(9, -11), ha='left', fontsize=7)
-a1.set_title('(a) Execution time versus latency'); a1.legend(frameon=False, loc='upper left'); a1.grid(color='#e3e3e3', lw=0.6)
-a1.set_xticks(lat)
+    a1.annotate(f'{s:.2f}×', (x, y), textcoords='offset points', xytext=(-6 if x == 100 else 6, -13 if x == 0 else 9),
+                ha='right' if x == 100 else 'left', fontsize=7)
+a1.set_title('(a) Execution time versus latency'); a1.legend(frameon=False, loc='lower right'); a1.grid(color='#e3e3e3', lw=0.6)
+a1.set_xticks(lat); a1.set_xlim(-6, 106); a1.set_ylim(0.9, 5000)
 saved = [b - a for b, a in zip(BL, BA)]
 bars = a2.bar([str(x) for x in lat], saved, color='#9467bd', width=0.6)
 a2.set_yscale('log'); a2.set_ylim(1, 6000)
@@ -81,7 +84,7 @@ for b_, v in zip(bars, saved):
     a2.text(b_.get_x() + b_.get_width()/2, v*1.15, f'{v:,.1f} s', ha='center', fontsize=7)
 a2.set_xlabel('Emulated network latency (ms)'); a2.set_ylabel('Time saved by batching (s, log scale)')
 a2.set_title('(b) Absolute time saved by batching'); a2.grid(color='#e3e3e3', axis='y', lw=0.6)
-fig.suptitle('MASCOT, $n$ = 2, $M$ = 10,000, $B$ = 50, -n compilation; data volume 195.15 MB in all runs', fontsize=8.5, y=1.02)
+fig.suptitle('MASCOT, $n$ = 2, $M$ = 10,000, $B$ = 50, -n compilation; three-run means ± 1 SD; data volume 195.15 MB in all runs', fontsize=8.5, y=1.02)
 fig.tight_layout(); save(fig, 5)
 
 # ---------------- Fig 6: communication breakdown (Table 8, log p = 128) ----------------
