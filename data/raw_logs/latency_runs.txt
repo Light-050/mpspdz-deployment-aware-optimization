@@ -22,3 +22,51 @@ Data sent = 195.15 MB in ~20219 rounds (party 0 only; use '-v' for more details)
 === mascot_nomerge_BL_n2_M10000_lat50ms.txt ===
 Time = 1022.92 seconds 
 Data sent = 195.15 MB in ~20219 rounds (party 0 only; use '-v' for more details)
+=== mascot_nomerge_BA_n2_M10000_lat0ms_run2.txt ===
+Time = 2.83662 seconds 
+Data sent = 195.15 MB in ~619 rounds (party 0 only; use '-v' for more details)
+=== mascot_nomerge_BA_n2_M10000_lat0ms_run3.txt ===
+Time = 2.75424 seconds 
+Data sent = 195.15 MB in ~619 rounds (party 0 only; use '-v' for more details)
+=== mascot_nomerge_BA_n2_M10000_lat100ms_run2.txt ===
+Time = 70.3631 seconds 
+Data sent = 195.15 MB in ~619 rounds (party 0 only; use '-v' for more details)
+=== mascot_nomerge_BA_n2_M10000_lat100ms_run3.txt ===
+Time = 70.7866 seconds 
+Data sent = 195.15 MB in ~619 rounds (party 0 only; use '-v' for more details)
+=== mascot_nomerge_BA_n2_M10000_lat10ms_run2.txt ===
+Time = 10.158 seconds 
+Data sent = 195.15 MB in ~619 rounds (party 0 only; use '-v' for more details)
+=== mascot_nomerge_BA_n2_M10000_lat10ms_run3.txt ===
+Time = 10.8299 seconds 
+Data sent = 195.15 MB in ~619 rounds (party 0 only; use '-v' for more details)
+=== mascot_nomerge_BA_n2_M10000_lat50ms_run2.txt ===
+Time = 36.4836 seconds 
+Data sent = 195.15 MB in ~619 rounds (party 0 only; use '-v' for more details)
+=== mascot_nomerge_BA_n2_M10000_lat50ms_run3.txt ===
+Time = 36.5879 seconds 
+Data sent = 195.15 MB in ~619 rounds (party 0 only; use '-v' for more details)
+=== mascot_nomerge_BL_n2_M10000_lat0ms_run2.txt ===
+Time = 4.09049 seconds 
+Data sent = 195.15 MB in ~20219 rounds (party 0 only; use '-v' for more details)
+=== mascot_nomerge_BL_n2_M10000_lat0ms_run3.txt ===
+Time = 4.3624 seconds 
+Data sent = 195.15 MB in ~20219 rounds (party 0 only; use '-v' for more details)
+=== mascot_nomerge_BL_n2_M10000_lat100ms_run2.txt ===
+Time = 2040.84 seconds 
+Data sent = 195.15 MB in ~20219 rounds (party 0 only; use '-v' for more details)
+=== mascot_nomerge_BL_n2_M10000_lat100ms_run3.txt ===
+Time = 2041.05 seconds 
+Data sent = 195.15 MB in ~20219 rounds (party 0 only; use '-v' for more details)
+=== mascot_nomerge_BL_n2_M10000_lat10ms_run2.txt ===
+Time = 216.173 seconds 
+Data sent = 195.15 MB in ~20219 rounds (party 0 only; use '-v' for more details)
+=== mascot_nomerge_BL_n2_M10000_lat10ms_run3.txt ===
+Time = 216.33 seconds 
+Data sent = 195.15 MB in ~20219 rounds (party 0 only; use '-v' for more details)
+=== mascot_nomerge_BL_n2_M10000_lat50ms_run2.txt ===
+Time = 1026.36 seconds 
+Data sent = 195.15 MB in ~20219 rounds (party 0 only; use '-v' for more details)
+=== mascot_nomerge_BL_n2_M10000_lat50ms_run3.txt ===
+Time = 1024.43 seconds 
+Data sent = 195.15 MB in ~20219 rounds (party 0 only; use '-v' for more details)
