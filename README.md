@@ -2,8 +2,9 @@
 
 Code, MP-SPDZ programs, experimental data and figure scripts for the article:
 
-> Kudzordzi L, Asante G, Asiedu W, Osei-Wusu F. *Deployment-aware optimization in MP-SPDZ: Compiler
-> characterization, batching, and backend selection.*
+> Kudzordzi L, Asante G, Asiedu W, Osei-Wusu F (2026). Deployment-aware optimization in MP-SPDZ: Compiler
+> characterization, batching, and backend selection. *PLOS ONE* 21(12): e0357517.
+> https://doi.org/10.1371/journal.pone.0357517
 
 The repository reproduces every analytical table and every figure in the article, and contains the MP-SPDZ
 programs and measurements behind the empirical results.
@@ -168,5 +169,12 @@ Code: MIT Licence (see `LICENSE`). Data in `data/`: Creative Commons Attribution
 
 ## Citation
 
-If you use this repository, please cite the article above and the archived release (see `CITATION.cff`; the
-Zenodo DOI is listed on the release page).
+If you use this repository, please cite the article:
+
+> Kudzordzi L, Asante G, Asiedu W, Osei-Wusu F (2026). Deployment-aware optimization in MP-SPDZ: Compiler
+> characterization, batching, and backend selection. *PLOS ONE* 21(12): e0357517.
+> https://doi.org/10.1371/journal.pone.0357517
+
+and, for the code and data, the archived release used in the article (version 1.2.0):
+https://doi.org/10.5281/zenodo.24762584. The concept DOI https://doi.org/10.5281/zenodo.23120747 always
+resolves to the latest version. `CITATION.cff` gives both in machine-readable form.

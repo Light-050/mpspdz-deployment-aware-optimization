@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "If you use this software or data, please cite the article in preferred-citation and the archived release."
 title: "Deployment-aware optimization in MP-SPDZ: code, data and figure scripts"
 version: 1.2.0
 date-released: 2026-12-02
@@ -23,3 +23,34 @@ authors:
     orcid: "https://orcid.org/0000-0001-8997-7077"
     affiliation: "Department of Information Technology Education, University of Skills Training and Entrepreneurial Development, Kumasi, Ghana"
 keywords: [secure multi-party computation, SPDZ, MP-SPDZ, batching, round complexity]
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24762584
+    description: "Archived release v1.2.0 (Zenodo), used in the article"
+  - type: doi
+    value: 10.5281/zenodo.23120747
+    description: "Concept DOI (all versions)"
+preferred-citation:
+  type: article
+  title: "Deployment-aware optimization in MP-SPDZ: Compiler characterization, batching, and backend selection"
+  authors:
+    - family-names: Kudzordzi
+      given-names: Light
+      orcid: "https://orcid.org/0009-0008-4617-204X"
+    - family-names: Asante
+      given-names: George
+      orcid: "https://orcid.org/0000-0001-8061-5387"
+    - family-names: Asiedu
+      given-names: William
+      orcid: "https://orcid.org/0000-0002-1161-9226"
+    - family-names: Osei-Wusu
+      given-names: Franco
+      orcid: "https://orcid.org/0000-0001-8997-7077"
+  journal: "PLOS ONE"
+  volume: 21
+  issue: 12
+  start: e0357517
+  year: 2026
+  month: 12
+  doi: 10.1371/journal.pone.0357517
+  url: "https://doi.org/10.1371/journal.pone.0357517"
